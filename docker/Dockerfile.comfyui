@@ -1,23 +1,5 @@
-ARG ROCM_BASE_IMAGE=scratch
-FROM ${ROCM_BASE_IMAGE} AS comfy_venv
-
-ARG VIRTUAL_ENV=/opt/venv
-RUN python3 -m venv ${VIRTUAL_ENV}
-ENV PATH="${VIRTUAL_ENV}/bin:$PATH"
-
-FROM comfy_venv AS torch
-
-ARG AMDGPU_TARGET
-ENV AMDGPU_TARGETS=${AMDGPU_TARGET}
-
-RUN --mount=type=cache,target=/root/.cache/pip pip install --pre --index-url https://stable.repo.amd.com/rocm/whl-next/ \
-    "torch[device-$AMDGPU_TARGET]" \
-    "torchvision[device-$AMDGPU_TARGET]" \
-    "torchaudio"
-
-RUN --mount=type=cache,target=/root/.cache/pip pip install --no-build-isolation flash-attn
-
-FROM torch AS comfyui_dl
+ARG TORCH_BASE_IMAGE=scratch
+FROM ${TORCH_BASE_IMAGE} AS comfyui_dl
 
 ARG COMFYUI_BUILD
 

@@ -89,12 +89,20 @@ else
   docker build --progress=plain --build-arg "AMDGPU_TARGET=$AMD_GFX_TARGET" --build-arg "ROCM_VERSION=$ROCM_VERSION" -t "$ROOT_IMAGE" -f "$SCRIPT_DIR/docker/Dockerfile.rocmbase" "$SCRIPT_DIR/docker/" >&2
 fi
 
+TORCH_IMAGE="zjstraus-rocm-$ROCM_VERSION-$AMD_GFX_TARGET-torch"
+if docker image inspect "$TORCH_IMAGE" &> /dev/null; then
+  echo "Docker image $TORCH_IMAGE already exists" >&2
+else
+  echo "Building docker image $TORCH_IMAGE" >&2
+  docker build --progress=plain --build-arg "ROCM_BASE_IMAGE=${ROOT_IMAGE}" --build-arg "AMDGPU_TARGET=$AMD_GFX_TARGET" --build-arg "ROCM_VERSION=$ROCM_VERSION" -t "$TORCH_IMAGE" -f "$SCRIPT_DIR/docker/Dockerfile.torch" "$SCRIPT_DIR/docker/" >&2
+fi
+
 COMFYUI_IMAGE="$ROOT_IMAGE-comfyui-$COMFYUI_TAG"
 if docker image inspect "$COMFYUI_IMAGE" &> /dev/null; then
   echo "Docker image $COMFYUI_IMAGE already exists" >&2
 else
   echo "Building docker image $COMFYUI_IMAGE" >&2
-  docker build --progress=plain --build-arg "ROCM_BASE_IMAGE=${ROOT_IMAGE}" --build-arg "AMDGPU_TARGET=$AMD_GFX_TARGET" --build-arg "COMFYUI_BUILD=$COMFYUI_TAG" -t "$COMFYUI_IMAGE" -f "$SCRIPT_DIR/docker/Dockerfile.comfyui" "$SCRIPT_DIR/docker/" >&2
+  docker build --progress=plain --build-arg "TORCH_BASE_IMAGE=${TORCH_IMAGE}" --build-arg "AMDGPU_TARGET=$AMD_GFX_TARGET" --build-arg "COMFYUI_BUILD=$COMFYUI_TAG" -t "$COMFYUI_IMAGE" -f "$SCRIPT_DIR/docker/Dockerfile.comfyui" "$SCRIPT_DIR/docker/" >&2
 fi
 
 LLAMACPP_IMAGE="$ROOT_IMAGE-llamacpp-$LLAMACPP_TAG"
