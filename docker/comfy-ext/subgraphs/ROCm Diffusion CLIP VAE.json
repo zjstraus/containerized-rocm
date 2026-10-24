@@ -653,7 +653,9 @@
             }
           }
         ],
-        "extra": {}
+        "extra": {},
+        "category": "zjstraus/Pipeline/Loading",
+        "description": "Load separate diffusion, CLIP, and VAE models"
       },
       {
         "id": "a6691ed9-6287-4c4d-a689-1ecb64909ab3",
@@ -2925,9 +2927,7 @@
             ]
           }
         ],
-        "extra": {},
-        "category": "zjstraus/Pipeline/Loading",
-        "description": "Load seperate diffusion, CLIP, and VAE models"
+        "extra": {}
       }
     ]
   },
