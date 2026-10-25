@@ -74,6 +74,11 @@ if [[ -z "$COMFYUI_TAG" ]]; then
 fi
 echo "Image will build comfyui $COMFYUI_TAG" >&2
 
+if [[ -z "$FIZGIG_TAG" ]]; then
+  FIZGIG_TAG=v8.9.6
+fi
+echo "Image will build fizgig $FIZGIG_TAG" >&2
+
 if [[ -z "$ROCM_VERSION" ]]; then
   ROCM_VERSION=10.1
 fi
@@ -103,6 +108,14 @@ if docker image inspect "$COMFYUI_IMAGE" &> /dev/null; then
 else
   echo "Building docker image $COMFYUI_IMAGE" >&2
   docker build --progress=plain --build-arg "TORCH_BASE_IMAGE=${TORCH_IMAGE}" --build-arg "AMDGPU_TARGET=$AMD_GFX_TARGET" --build-arg "COMFYUI_BUILD=$COMFYUI_TAG" -t "$COMFYUI_IMAGE" -f "$SCRIPT_DIR/docker/Dockerfile.comfyui" "$SCRIPT_DIR/docker/" >&2
+fi
+
+FIZGIG_IMAGE="$ROOT_IMAGE-fizgig-$FIZGIG_TAG"
+if docker image inspect "$FIZGIG_IMAGE" &> /dev/null; then
+  echo "Docker image $FIZGIG_IMAGE already exists" >&2
+else
+  echo "Building docker image $FIZGIG_IMAGE" >&2
+  docker build --progress=plain --build-arg "TORCH_BASE_IMAGE=${TORCH_IMAGE}" --build-arg "AMDGPU_TARGET=$AMD_GFX_TARGET" --build-arg "COMFYUI_BUILD=$COMFYUI_TAG" -t "$FIZGIG_IMAGE" -f "$SCRIPT_DIR/docker/Dockerfile.fizgig" "$SCRIPT_DIR/docker/" >&2
 fi
 
 LLAMACPP_IMAGE="$ROOT_IMAGE-llamacpp-$LLAMACPP_TAG"

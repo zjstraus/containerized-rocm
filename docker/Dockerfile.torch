@@ -1,16 +1,22 @@
 ARG ROCM_BASE_IMAGE=scratch
 FROM ${ROCM_BASE_IMAGE} AS venv
 
+ARG AMDGPU_TARGET
+ENV AMDGPU_TARGETS=${AMDGPU_TARGET}
+# Build local libraries before the venv takes over the path
+
+ADD https://github.com/bitsandbytes-foundation/bitsandbytes.git#0.50.2 /usr/src/bitsandbytes
+RUN /bin/bash -c "cd /usr/src/bitsandbytes; cmake -DCOMPUTE_BACKEND=hip -DGPU_TARGETS="$AMDGPU_TARGET" -S .; make"
+
 ARG VIRTUAL_ENV=/opt/venv
 RUN python3 -m venv ${VIRTUAL_ENV}
 ENV PATH="${VIRTUAL_ENV}/bin:$PATH"
 
 FROM venv AS torch
 
-ARG AMDGPU_TARGET
-ENV AMDGPU_TARGETS=${AMDGPU_TARGET}
-
 RUN --mount=type=cache,target=/root/.cache/pip pip install --pre --index-url https://stable.repo.amd.com/rocm/whl-next/ \
     "torch[device-$AMDGPU_TARGET]" \
     "torchvision[device-$AMDGPU_TARGET]" \
     "torchaudio"
+
+RUN --mount=type=cache,target=/root/.cache/pip /bin/bash -c "cd /usr/src/bitsandbytes; pip install ."

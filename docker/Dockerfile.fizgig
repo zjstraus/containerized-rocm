@@ -1,0 +1,17 @@
+ARG TORCH_BASE_IMAGE=scratch
+FROM ${TORCH_BASE_IMAGE}
+
+ARG FIZGIG_BUILD
+ADD https://github.com/shootthesound/Fizgig.git#${COMFYUI_BUILD} /opt/fizgig
+
+RUN sed -e '/^torch$/d' -i /opt/fizgig/requirements.txt
+RUN sed -e '/^torch[<>=]/d' -i /opt/fizgig/requirements.txt
+RUN sed -e '/^torchvision$/d' -i /opt/fizgig/requirements.txt
+RUN sed -e '/^torchvision[<>=]/d' -i /opt/fizgig/requirements.txt
+RUN sed -e '/^torchaudio$/d' -i /opt/fizgig/requirements.txt
+RUN sed -e '/^torchaudio[<>=]/d' -i /opt/fizgig/requirements.txt
+
+RUN --mount=type=cache,target=/root/.cache/pip pip install -r /opt/fizgig/requirements.txt
+
+ENTRYPOINT ["/opt/venv/bin/python", "/opt/fizgig/fizgig.py", "--web", "--port=8000"]
+
