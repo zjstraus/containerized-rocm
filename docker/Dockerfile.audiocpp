@@ -1,0 +1,23 @@
+ARG ROCM_BASE_IMAGE=scratch
+FROM ${ROCM_BASE_IMAGE} AS audio_dl
+
+ARG AUDIOCPP_BUILD
+
+ADD --keep-git-dir https://github.com/0xShug0/audio.cpp.git#${AUDIOCPP_BUILD} /usr/src/audio.cpp
+
+FROM audio_dl AS audio_build
+
+ARG AMDGPU_TARGET
+ENV AMDGPU_TARGET=${AMDGPU_TARGET}
+
+RUN git config --global user.name "Docker Build" && \
+    git config --global user.email "buildenv@example.com"
+
+ADD build-audio.cpp.sh /usr/src/
+ADD gpu-target-cmake-flags /usr/src/gpu-target-cmake-flags
+RUN /bin/bash -c "cd /usr/src; ./build-audio.cpp.sh"
+ENV PATH="/usr/src/audio.cpp/build_hip/bin:$PATH"
+
+FROM audio_build AS audio
+ENV HF_HUB_CACHE=/mnt/hub
+RUN mkdir /mnt/hub
