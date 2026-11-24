@@ -16,6 +16,7 @@ Environment:
                        target is detected from 'rocminfo' on the local machine.
   LLAMACPP_TAG         llama.cpp build tag (defaults to something recent as of the last update to this script).
   LLAMACPP_BOOSTS_TAG  llama-cpp-rdna-boosts target tag (defaults to latest compatible with LLAMACPP_TAG)
+  AUDIOCPP_TAG         audio.cpp build tag (defaults to something recent as of the last update to this script).
   COMFYUI_TAG          ComfyUI build tag (defaults to whatever was latest on the last update of this script).
   ROCM_VERSION         ROCm version to install in the base image (defaults to 10.1).
 
@@ -61,16 +62,21 @@ fi
 echo "Image will target $AMD_GFX_TARGET" >&2
 
 if [[ -z "$LLAMACPP_TAG" ]]; then
-  LLAMACPP_TAG=097cf33d9499b1eade67d51e16d7c75427e7b267
+  LLAMACPP_TAG=a691b2345844ce1b430201fc5fd404ce062e05f2
 fi
 echo "Image will build llama.cpp $LLAMACPP_TAG" >&2
 if [[ -z "$LLAMACPP_BOOSTS_TAG" ]]; then
-  LLAMACPP_BOOSTS_TAG=v14-097cf33d9-r120
+  LLAMACPP_BOOSTS_TAG=v17-a691b2345-r277
 fi
 echo "Image will build llama-cpp-rdna-boosts $LLAMACPP_BOOSTS_TAG" >&2
 
+if [[ -z "$AUDIOCPP_TAG" ]]; then
+  AUDIOCPP_TAG=v0.9.5
+fi
+echo "Image will build audio.cpp $AUDIOCPP_TAG" >&2
+
 if [[ -z "$COMFYUI_TAG" ]]; then
-  COMFYUI_TAG=v0.43.0
+  COMFYUI_TAG=v0.45.3
 fi
 echo "Image will build comfyui $COMFYUI_TAG" >&2
 
@@ -126,5 +132,14 @@ else
   docker build --progress=plain --build-arg "ROCM_BASE_IMAGE=${ROOT_IMAGE}" --build-arg "AMDGPU_TARGET=$AMD_GFX_TARGET" --build-arg "LLAMACPP_BUILD=$LLAMACPP_TAG" --build-arg "LLAMACPP_BOOSTS=$LLAMACPP_BOOSTS_TAG" -t "$LLAMACPP_IMAGE" -f "$SCRIPT_DIR/docker/Dockerfile.llamacpp" "$SCRIPT_DIR/docker/" >&2
 fi
 
+AUDIOCPP_IMAGE="$ROOT_IMAGE-audiocpp-$AUDIOCPP_TAG"
+if docker image inspect "$AUDIOCPP_IMAGE" &> /dev/null; then
+  echo "Docker image $AUDIOCPP_IMAGE already exists" >&2
+else
+  echo "Building docker image $AUDIOCPP_IMAGE" >&2
+  docker build --progress=plain --build-arg "ROCM_BASE_IMAGE=${ROOT_IMAGE}" --build-arg "AMDGPU_TARGET=$AMD_GFX_TARGET" --build-arg "AUDIOCPP_BUILD=$AUDIOCPP_TAG" -t "$AUDIOCPP_IMAGE" -f "$SCRIPT_DIR/docker/Dockerfile.audiocpp" "$SCRIPT_DIR/docker/" >&2
+fi
+
 echo "$COMFYUI_IMAGE"
+echo "$AUDIOCPP_IMAGE"
 echo "$LLAMACPP_IMAGE"
