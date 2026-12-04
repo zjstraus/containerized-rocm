@@ -62,11 +62,11 @@ fi
 echo "Image will target $AMD_GFX_TARGET" >&2
 
 if [[ -z "$LLAMACPP_TAG" ]]; then
-  LLAMACPP_TAG=a691b2345844ce1b430201fc5fd404ce062e05f2
+  LLAMACPP_TAG=81a22ceb7bf3026860664cc08d8918849c7ad65d
 fi
 echo "Image will build llama.cpp $LLAMACPP_TAG" >&2
 if [[ -z "$LLAMACPP_BOOSTS_TAG" ]]; then
-  LLAMACPP_BOOSTS_TAG=v17-a691b2345-r277
+  LLAMACPP_BOOSTS_TAG=v18-81a22ceb7-r423
 fi
 echo "Image will build llama-cpp-rdna-boosts $LLAMACPP_BOOSTS_TAG" >&2
 
@@ -86,7 +86,7 @@ fi
 echo "Image will build fizgig $FIZGIG_TAG" >&2
 
 if [[ -z "$ROCM_VERSION" ]]; then
-  ROCM_VERSION=10.1
+  ROCM_VERSION=10.2
 fi
 echo "Image will install ROCm $ROCM_VERSION" >&2
 
