@@ -38,8 +38,6 @@ static_options=(
   -DHIP_PLATFORM="$HIP_PLATFORM"
   -DGGML_NATIVE=ON
   -DAMDGPU_TARGETS="$AMDGPU_TARGET"
-  -DGGML_CUDA_FA_QUANTS=all
-  -DGGML_HIP_ROCWMMA_FATTN=ON
   -Wno-dev
 )
 cmake_options=("${static_options[@]}" "${override_options[@]}")
