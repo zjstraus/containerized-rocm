@@ -1,0 +1,29 @@
+ARG ROCM_BASE_IMAGE=scratch
+FROM ${ROCM_BASE_IMAGE} AS sdcpp_dl
+
+ARG STABLEDIFFUSIONCPP_BUILD
+
+RUN apt-get update && apt-get install -y \
+  ninja-build
+
+RUN git clone --recursive --branch ${STABLEDIFFUSIONCPP_BUILD} https://github.com/leejet/stable-diffusion.cpp.git /usr/src/stablediffusion.cpp
+# ADD --keep-git-dir https://github.com/leejet/stable-diffusion.cpp.git#${STABLEDIFFUSIONCPP_BUILD} /usr/src/stablediffusion.cpp
+
+WORKDIR /usr/src/stablediffusion.cpp
+
+FROM sdcpp_dl AS sdcpp_build
+
+ARG AMDGPU_TARGET
+ENV AMDGPU_TARGET=${AMDGPU_TARGET}
+
+RUN git config --global user.name "Docker Build" && \
+    git config --global user.email "buildenv@example.com"
+
+ADD build-stablediffusion.cpp.sh /usr/src/
+ADD gpu-target-cmake-flags /usr/src/gpu-target-cmake-flags
+RUN /bin/bash -c "cd /usr/src; ./build-stablediffusion.cpp.sh"
+ENV PATH="/usr/src/stablediffusion.cpp/build-hip/bin:$PATH"
+
+FROM sdcpp_build AS sdcpp
+ENV HF_HUB_CACHE=/mnt/hub
+RUN mkdir /mnt/hub
