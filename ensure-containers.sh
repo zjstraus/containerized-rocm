@@ -63,11 +63,11 @@ fi
 echo "Image will target $AMD_GFX_TARGET" >&2
 
 if [[ -z "$LLAMACPP_TAG" ]]; then
-  LLAMACPP_TAG=c4b6890f8ae6051f1e6be32637de1319fc58fb61
+  LLAMACPP_TAG=6a72ead8115d17ffe8d37bd32d49cd1135548f96
 fi
 echo "Image will build llama.cpp $LLAMACPP_TAG" >&2
 if [[ -z "$LLAMACPP_BOOSTS_TAG" ]]; then
-  LLAMACPP_BOOSTS_TAG=v20-c4b6890f8-r563
+  LLAMACPP_BOOSTS_TAG=v20-6a72ead81-r582
 fi
 echo "Image will build llama-cpp-rdna-boosts $LLAMACPP_BOOSTS_TAG" >&2
 
