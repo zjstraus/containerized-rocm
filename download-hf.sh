@@ -27,12 +27,12 @@ model="$2"
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 
-# ensure-containers.sh prints the image reference to stdout; build/detection
+# `make all` prints the image references to stdout; build/detection
 # logs go to stderr, so capturing stdout yields just the tag. If it fails
 # (e.g. no GPU detected and no AMD_GFX_TARGET), set -e aborts with its code.
-image="$("$SCRIPT_DIR/ensure-containers.sh" | grep llamacpp)"
+image="$(make -s --no-print-directory -C "$SCRIPT_DIR" all | grep llamacpp)"
 if [[ -z "$image" ]]; then
-  echo "error: ensure-containers.sh did not return an image reference"
+  echo "error: make did not return an image reference"
   exit 1
 fi
 

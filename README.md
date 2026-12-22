@@ -1,13 +1,16 @@
 # Containerized ROCm llama.cpp
 
 Build definitions and helpers for:
- * llama.cpp -> [with community RDNA patches](https://github.com/stew675/llama-cpp-rdna-boosts.git) -> on ROCm -> in docker 
- * ComfyUI -> on ROCm -> in docker
+ * [llama.cpp](https://github.com/ggml-org/llama.cpp) -> [community RDNA patches](https://github.com/stew675/llama-cpp-rdna-boosts.git) -> ROCm -> docker 
+ * [audio.cpp](https://github.com/0xShug0/audio.cpp) -> ROCm -> docker 
+ * [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) -> ROCm -> docker 
+ * [fizgig](https://github.com/shootthesound/Fizgig) -> optimized torch -> ROCm -> docker 
+ * ComfyUI -> optimized torch -> on ROCm -> in docker
 
 for running on a local workstation.
 
 ## Scripts
-* `ensure-containers.sh` - Builds the docker images if needed, outputs the references on STDOUT
+* `make` - Builds the docker images if needed, outputs the references on STDOUT. Run `make help` for targets and variables.
 * `download-hf.sh` - Runs the llamacpp image to pre-download an image from HuggingFace
 
 ## Requirements
