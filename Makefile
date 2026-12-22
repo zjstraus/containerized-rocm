@@ -17,11 +17,11 @@ ROOT_DIR := $(patsubst %/,%,$(dir $(abspath $(firstword $(MAKEFILE_LIST)))))
 DOCKER_DIR := $(ROOT_DIR)/docker
 
 LLAMACPP_TAG ?= 6a72ead8115d17ffe8d37bd32d49cd1135548f96
-LLAMACPP_BOOSTS_TAG ?= v20-6a72ead81-r582
-AUDIOCPP_TAG ?= v0.9.5
-STABLEDIFFUSIONCPP_TAG ?= master-1260-4aaf34b
-COMFYUI_TAG ?= v0.45.3
-FIZGIG_TAG ?= v8.9.6
+LLAMACPP_BOOSTS_TAG ?= v20-6a72ead81-r599
+AUDIOCPP_TAG ?= v0.9.9
+STABLEDIFFUSIONCPP_TAG ?= master-1288-addada6
+COMFYUI_TAG ?= v0.49.3
+FIZGIG_TAG ?= v9.9.8
 ROCM_VERSION ?= 10.2
 
 # Detect the GPU target from rocminfo only when a build target is
