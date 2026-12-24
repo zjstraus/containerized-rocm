@@ -17,7 +17,7 @@ ROOT_DIR := $(patsubst %/,%,$(dir $(abspath $(firstword $(MAKEFILE_LIST)))))
 DOCKER_DIR := $(ROOT_DIR)/docker
 
 LLAMACPP_TAG ?= 6a72ead8115d17ffe8d37bd32d49cd1135548f96
-LLAMACPP_BOOSTS_TAG ?= v20-6a72ead81-r599
+LLAMACPP_BOOSTS_TAG ?= v20-6a72ead81-r626
 AUDIOCPP_TAG ?= v0.9.9
 STABLEDIFFUSIONCPP_TAG ?= master-1288-addada6
 COMFYUI_TAG ?= v0.49.3
